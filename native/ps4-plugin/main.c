@@ -23,7 +23,8 @@ static OrbisNetId g_server_socket = -1;
 static OrbisNetId g_client_socket = -1;
 static int32_t g_net_pool = -1;
 static OrbisPthread g_server_thread;
-static char g_token[TOKEN_MAX + 1];
+static char g_token[TOKEN_MAX + 2];
+static int g_thread_started = 0;
 
 static int is_hex_string(const char *s, size_t n) {
     size_t i;
@@ -217,6 +218,8 @@ int32_t attr_public plugin_load(int32_t argc, const char* argv[]) {
         g_running = 0;
         final_printf("[SALAYTA NEXUS] server thread creation failed\n");
         NotifyStatic(TEX_ICON_SYSTEM, "NEXUS server thread failed");
+    } else {
+        g_thread_started = 1;
     }
     return 0;
 }
@@ -227,6 +230,14 @@ int32_t attr_public plugin_unload(int32_t argc, const char* argv[]) {
     g_running = 0;
     if (g_client_socket >= 0) sceNetSocketAbort(g_client_socket, 0);
     if (g_server_socket >= 0) sceNetSocketAbort(g_server_socket, 0);
+    if (g_thread_started) {
+        scePthreadJoin(g_server_thread, NULL);
+        g_thread_started = 0;
+    }
+    if (g_net_pool >= 0) {
+        sceNetPoolDestroy(g_net_pool);
+        g_net_pool = -1;
+    }
     final_printf("[SALAYTA NEXUS] Native core unload requested.\n");
     return 0;
 }
