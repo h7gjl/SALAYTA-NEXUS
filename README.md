@@ -34,7 +34,9 @@ The project is intended for diagnostics and authorized local/private testing. It
 - [x] Read-only FTP adapter and UI scan for three allowlisted PS4 directories
 - [x] Private IPv4 validation and no-write/no-download FTP policy
 - [x] Arabic/English interface toggle
-- [ ] Define and document the local-core protocol
+- [x] Define the native PS4 core architecture and build-feasibility gates (planning only; no native binary built)
+- [ ] Build and test a minimal GoldHEN PRX on the exact PS4 12.52 / GoldHEN 2.4b18.14 target
+- [ ] Define and document the local-core protocol after the native plugin gate passes
 - [ ] Run and verify read-only FTP discovery against the target PS4
 - [ ] Add verified diagnostics and log collection
 - [ ] Add safe file inventory and backup workflows
