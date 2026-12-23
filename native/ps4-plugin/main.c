@@ -67,8 +67,8 @@ static int has_auth(const char *request) {
     size_t token_len = strlen(g_token);
     while ((p = strstr(p, needle)) != NULL) {
         const char *value = p + prefix_len;
-        if (secure_equal(value, g_token, token_len) &&
-            (value[token_len] == '\r' || value[token_len] == '\n' || value[token_len] == ' ')) return 1;
+        size_t value_len = strcspn(value, "\r\n");
+        if (value_len == token_len && secure_equal(value, g_token, token_len)) return 1;
         p += prefix_len;
     }
     return 0;
@@ -207,6 +207,9 @@ int32_t attr_public plugin_load(int32_t argc, const char* argv[]) {
         NotifyStatic(TEX_ICON_SYSTEM, "NEXUS needs a 32-64 character hex pairing token");
         return 0;
     }
+    /* The system may already have initialized SceNet; pool creation is the
+       definitive check, so do not fail solely on sceNetInit's return value. */
+    (void)sceNetInit();
     g_net_pool = sceNetPoolCreate("SALAYTA_NEXUS", 256 * 1024, 0);
     if (g_net_pool < 0) {
         final_printf("[SALAYTA NEXUS] sceNetPoolCreate failed: 0x%08x\n", g_net_pool);
