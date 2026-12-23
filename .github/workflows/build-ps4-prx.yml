@@ -48,6 +48,7 @@ jobs:
 
       - name: Build SALAYTA NEXUS bootstrap PRX
         run: |
+          mkdir -p upstream-plugins/bin/plugins/elf_final upstream-plugins/bin/plugins/prx_final
           make -C upstream-plugins/plugin_src/salayta_nexus clean
           make -C upstream-plugins/plugin_src/salayta_nexus
           test -s upstream-plugins/bin/plugins/prx_final/salayta_nexus.prx
