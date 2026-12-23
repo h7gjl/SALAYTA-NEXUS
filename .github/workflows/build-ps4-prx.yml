@@ -1,0 +1,64 @@
+name: Build SALAYTA NEXUS PS4 PRX
+
+on:
+  push:
+    paths:
+      - "native/**"
+      - ".github/workflows/build-ps4-prx.yml"
+  pull_request:
+    paths:
+      - "native/**"
+      - ".github/workflows/build-ps4-prx.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-bootstrap-prx:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout SALAYTA NEXUS
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm make git curl unzip p7zip-full
+
+      - name: Install OpenOrbis PS4 Toolchain
+        run: |
+          curl -fL --retry 3 -o toolchain.zip https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.3/toolchain-llvm-18.2.zip
+          unzip -q toolchain.zip
+          tar -xzf toolchain-llvm-18.tar.gz
+          echo "OO_PS4_TOOLCHAIN=$GITHUB_WORKSPACE/OpenOrbis/PS4Toolchain" >> "$GITHUB_ENV"
+          test -x "$GITHUB_WORKSPACE/OpenOrbis/PS4Toolchain/bin/linux/create-fself"
+
+      - name: Fetch upstream GoldHEN plugin build template and SDK
+        run: |
+          git clone --depth 1 https://github.com/GoldHEN/GoldHEN_Plugins_Repository.git upstream-plugins
+          git clone --depth 1 https://github.com/GoldHEN/GoldHEN_Plugins_SDK.git GoldHEN_Plugins_SDK
+          echo "GOLDHEN_SDK=$GITHUB_WORKSPACE/GoldHEN_Plugins_SDK" >> "$GITHUB_ENV"
+          mkdir -p upstream-plugins/plugin_src/salayta_nexus
+          cp -a upstream-plugins/plugin_src/plugin_template/. upstream-plugins/plugin_src/salayta_nexus/
+          cp native/ps4-plugin/main.c upstream-plugins/plugin_src/salayta_nexus/source/main.c
+
+      - name: Build GoldHEN SDK
+        run: make -C "$GOLDHEN_SDK" PRINTF=1 DEBUGFLAGS=1
+
+      - name: Build SALAYTA NEXUS bootstrap PRX
+        run: |
+          make -C upstream-plugins/plugin_src/salayta_nexus clean
+          make -C upstream-plugins/plugin_src/salayta_nexus
+          test -s upstream-plugins/bin/plugins/prx_final/salayta_nexus.prx
+          mkdir -p dist
+          cp upstream-plugins/bin/plugins/prx_final/salayta_nexus.prx dist/
+          sha256sum dist/salayta_nexus.prx | tee dist/SHA256SUMS
+
+      - name: Upload PRX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: salayta-nexus-bootstrap-prx
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
