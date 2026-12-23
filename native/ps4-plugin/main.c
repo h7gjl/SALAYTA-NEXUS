@@ -67,7 +67,7 @@ static int has_auth(const char *request) {
     size_t token_len = strlen(g_token);
     while ((p = strstr(p, needle)) != NULL) {
         const char *value = p + prefix_len;
-        if (strncmp(value, g_token, token_len) == 0 &&
+        if (secure_equal(value, g_token, token_len) &&
             (value[token_len] == '\r' || value[token_len] == '\n' || value[token_len] == ' ')) return 1;
         p += prefix_len;
     }
