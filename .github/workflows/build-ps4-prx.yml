@@ -1,4 +1,4 @@
-name: Build SALAYTA NEXUS PS4 PRX
+name: Build SALAYTA NEXUS Read-only LAN Core PRX
 
 on:
   push:
@@ -42,6 +42,7 @@ jobs:
           mkdir -p upstream-plugins/plugin_src/salayta_nexus
           cp -a upstream-plugins/plugin_src/plugin_template/. upstream-plugins/plugin_src/salayta_nexus/
           cp native/ps4-plugin/main.c upstream-plugins/plugin_src/salayta_nexus/source/main.c
+          sed -i 's|^LIBS := .*|LIBS := -lSceLibcInternal -lGoldHEN_Hook -lkernel -lSceSysmodule -lSceNet|' upstream-plugins/plugin_src/salayta_nexus/Makefile
 
       - name: Build GoldHEN SDK
         run: make -C "$GOLDHEN_SDK" PRINTF=1 DEBUGFLAGS=1
@@ -59,7 +60,7 @@ jobs:
       - name: Upload PRX artifact
         uses: actions/upload-artifact@v4
         with:
-          name: salayta-nexus-bootstrap-prx
+          name: salayta-nexus-readonly-core-prx
           path: dist/*
           if-no-files-found: error
           retention-days: 14
