@@ -6,8 +6,8 @@ SALAYTA NEXUS is being developed for a PS4 environment with a mobile-friendly co
 
 ## Current status
 
-- **v0.1.0 — UI preview:** responsive dashboard, navigation, Arabic/English toggle, target-environment display, and module placeholders.
-- **Not connected to a PS4:** the current web interface does not read console telemetry, inspect files, load plugins, or execute console commands.
+- **v0.2.0 — UI + authenticated local API scaffold:** responsive dashboard, navigation, Arabic/English toggle, target-environment display, and module placeholders.
+- **Not connected to a PS4:** the local API scaffold authenticates and reports its own status only. It does not read console telemetry, inspect files, load plugins, or execute console commands.
 - **Target environment supplied for development:** PS4 Pro, system software 12.52, GoldHEN 2.4b18.14, GTA V CUSA00419 v01.57. These are target values, not live-verified device data.
 
 ## Modules planned
@@ -29,6 +29,7 @@ The project is intended for diagnostics and authorized local/private testing. It
 ## Roadmap
 
 - [x] Initial responsive UI preview
+- [x] Authenticated Node.js API scaffold (no PS4 adapter yet)
 - [x] Arabic/English interface toggle
 - [ ] Define and document the local-core protocol
 - [ ] Implement authenticated read-only device discovery
