@@ -12,7 +12,7 @@
 </head>
 <body>
 <div class="shell">
-<header class="top"><div class="brand"><div class="mark">SN</div><div><h1>SALAYTA NEXUS</h1><p>GTA V CONTROL & DIAGNOSTICS</p></div></div><div class="top-actions"><span class="pill" id="build">NEXUS WEB · v0.3.0</span><button class="btn" id="lang">EN</button></div></header>
+<header class="top"><div class="brand"><div class="mark">SN</div><div><h1>SALAYTA NEXUS</h1><p>GTA V CONTROL & DIAGNOSTICS</p></div></div><div class="top-actions"><span class="pill" id="build">NEXUS WEB · v0.4.0</span><button class="btn" id="lang">EN</button></div></header>
 <section class="hero"><div><div class="eyebrow" data-ar="منصة إدارة وتشخيص مستقلة" data-en="INDEPENDENT DIAGNOSTICS PLATFORM">منصة إدارة وتشخيص مستقلة</div><h2 data-ar="تحكم أذكى. رؤية أوضح." data-en="Smarter control. Clearer insight.">تحكم أذكى. رؤية أوضح.</h2><p data-ar="مساحة موحدة لمتابعة بيئة GTA V على PS4، وفحص التوافق والسجلات، وتجهيز مختبر اختبارات محلي." data-en="A unified workspace for GTA V on PS4: compatibility checks, logs, system diagnostics, and a private testing lab.">مساحة موحدة لمتابعة بيئة GTA V على PS4، وفحص التوافق والسجلات، وتجهيز مختبر اختبارات محلي.</p></div><div class="status"><strong>● <span data-ar="بانتظار محرك الجهاز" data-en="DEVICE CORE OFFLINE">بانتظار محرك الجهاز</span></strong><span data-ar="الواجهة لا تتصل بالـPS4 حالياً" data-en="Web preview is not connected to PS4">الواجهة لا تتصل بالـPS4 حالياً</span></div></section>
 <div class="layout">
 <aside class="side">
@@ -40,7 +40,16 @@
 </div></div></div>
 </section>
 <section class="section" id="diagnostics"><div class="panel"><div class="panel-head"><h3 data-ar="مركز التشخيص" data-en="Diagnostics center">مركز التشخيص</h3><span class="tag">CORE OFFLINE</span></div><p class="muted" data-ar="لا يمكن قراءة حرارة الجهاز أو حالة GoldHEN أو السجلات دون محرك محلي يعمل على الجهاز أو يتصل به بصلاحيات واضحة." data-en="Temperature, GoldHEN state and logs cannot be read until a local device bridge is implemented and connected.">لا يمكن قراءة حرارة الجهاز أو حالة GoldHEN أو السجلات دون محرك محلي يعمل على الجهاز أو يتصل به بصلاحيات واضحة.</p><div class="rows" id="diag-rows"><div class="rowline"><span>PS4 network bridge</span><b class="state">Not connected</b></div><div class="rowline"><span>GoldHEN plugin status</span><b class="state">Unknown</b></div><div class="rowline"><span>System temperature</span><b class="state">Unavailable</b></div><div class="rowline"><span>GTA V process</span><b class="state">Not detected</b></div></div><div class="notice" id="diag-live" role="status">لا توجد قراءة مباشرة. اتصل بمحرك NEXUS CORE من الإعدادات لتحديث حالة الخدمة والقدرات المتاحة.</div><div class="actions" style="margin-top:15px"><button class="btn primary" data-toast-ar="هذا فحص للواجهة فقط. يلزم بناء وربط NEXUS CORE لقراءة الجهاز." data-toast-en="UI preview only. NEXUS CORE is required for real device diagnostics.">اختبار الواجهة</button></div></div></section>
-<section class="section" id="files"><div class="panel"><div class="panel-head"><h3 data-ar="ملفات GTA V والإضافات" data-en="GTA V files & plugins">ملفات GTA V والإضافات</h3><span class="tag">READ-ONLY PLAN</span></div><p class="muted" data-ar="سيعرض هذا القسم الملفات التي يستطيع المحرك المحلي الوصول إليها، مع المسار والحجم والتوافق. لا توجد حالياً قراءة فعلية للملفات." data-en="This module will list files accessible to the local core, including path, size and compatibility. No live file scan is available yet.">سيعرض هذا القسم الملفات التي يستطيع المحرك المحلي الوصول إليها، مع المسار والحجم والتوافق. لا توجد حالياً قراءة فعلية للملفات.</p><div class="rows"><div class="rowline"><span>Game ID</span><b>CUSA00419</b></div><div class="rowline"><span>Target version</span><b>01.57</b></div><div class="rowline"><span>Plugin inventory</span><b class="state">Waiting for core</b></div><div class="rowline"><span>Backup / restore</span><b class="state">Not implemented</b></div></div></div></section>
+<section class="section" id="files"><div class="panel"><div class="panel-head"><h3 data-ar="ملفات GTA V والإضافات" data-en="GTA V files & plugins">ملفات GTA V والإضافات</h3><span class="tag">READ-ONLY PLAN</span></div><p class="muted" data-ar="سيعرض هذا القسم الملفات التي يستطيع المحرك المحلي الوصول إليها، مع المسار والحجم والتوافق. لا توجد حالياً قراءة فعلية للملفات." data-en="This module will list files accessible to the local core, including path, size and compatibility. No live file scan is available yet.">سيعرض هذا القسم الملفات التي يستطيع المحرك المحلي الوصول إليها، مع المسار والحجم والتوافق. لا توجد حالياً قراءة فعلية للملفات.</p><div class="rows"><div class="rowline"><span>Game ID</span><b>CUSA00419</b></div><div class="rowline"><span>Target version</span><b>01.57</b></div><div class="rowline"><span>Plugin inventory</span><b class="state">Waiting for FTP scan</b></div><div class="rowline"><span>Backup / restore</span><b class="state">Not implemented</b></div></div>
+<div class="panel" style="margin-top:16px"><div class="panel-head"><h3 data-ar="فحص ملفات PS4 عبر FTP" data-en="PS4 FTP file scan">فحص ملفات PS4 عبر FTP</h3><span class="tag">READ ONLY</span></div>
+<p class="muted" data-ar="أدخل عنوان IP المحلي للبلايستيشن. يجب تشغيل خدمة FTP على الجهاز وأن يكون NEXUS CORE على جهاز متصل بنفس الشبكة. لا تدخل كلمة مرور حسابك الشخصي." data-en="Enter the console's local IP. FTP must be enabled and NEXUS CORE must run on a device on the same LAN. Never enter your personal account password.">أدخل عنوان IP المحلي للبلايستيشن. يجب تشغيل خدمة FTP على الجهاز وأن يكون NEXUS CORE على جهاز متصل بنفس الشبكة. لا تدخل كلمة مرور حسابك الشخصي.</p>
+<label class="muted" for="ps4-host">PS4 LAN IP</label><input id="ps4-host" inputmode="decimal" placeholder="192.168.1.50" autocomplete="off" style="display:block;width:100%;margin:5px 0 12px;padding:12px;border-radius:9px;border:1px solid #343a44;background:#0b0d11;color:#eee">
+<label class="muted" for="ps4-port">FTP port</label><input id="ps4-port" type="number" min="1" max="65535" value="2121" style="display:block;width:100%;margin:5px 0 12px;padding:12px;border-radius:9px;border:1px solid #343a44;background:#0b0d11;color:#eee">
+<label class="muted" for="ps4-user">FTP user (if required)</label><input id="ps4-user" value="anonymous" autocomplete="off" style="display:block;width:100%;margin:5px 0 12px;padding:12px;border-radius:9px;border:1px solid #343a44;background:#0b0d11;color:#eee">
+<label class="muted" for="ps4-password">FTP password (if required)</label><input id="ps4-password" type="password" autocomplete="off" placeholder="Leave blank if not required" style="display:block;width:100%;margin:5px 0 12px;padding:12px;border-radius:9px;border:1px solid #343a44;background:#0b0d11;color:#eee">
+<div class="actions"><button class="btn primary" id="scan-ps4" data-ar="فحص مجلدات الجهاز" data-en="Scan console folders">فحص مجلدات الجهاز</button><button class="btn" id="clear-ftp" data-ar="مسح بيانات الاتصال" data-en="Clear connection fields">مسح بيانات الاتصال</button></div>
+<div class="notice" id="ftp-result" role="status">لم يتم إجراء فحص FTP بعد.</div><pre class="log" id="ftp-output" style="margin-top:12px;max-height:360px;overflow:auto">بانتظار نتيجة الفحص...</pre>
+</div></div></section>
 <section class="section" id="lab"><div class="panel"><div class="panel-head"><h3 data-ar="مختبر GTA V" data-en="GTA V private lab">مختبر GTA V</h3><span class="tag">OFFLINE / PRIVATE</span></div><p class="muted" data-ar="مساحة لتوثيق اختبارات اللعبة محلياً أو في جلسات خاصة تملك صلاحية إدارتها. لا تتضمن تجاوز حماية اللعب الجماعي أو فرض تعديلات على لاعبين آخرين." data-en="A workspace for local offline tests or private sessions you are authorized to manage. It does not bypass multiplayer protections or affect other players.">مساحة لتوثيق اختبارات اللعبة محلياً أو في جلسات خاصة تملك صلاحية إدارتها. لا تتضمن تجاوز حماية اللعب الجماعي أو فرض تعديلات على لاعبين آخرين.</p><div class="rows"><div class="rowline"><span data-ar="وضع الاختبار" data-en="Test mode">وضع الاختبار</span><b>Offline / Private</b></div><div class="rowline"><span data-ar="تشغيل تجارب" data-en="Test execution">تشغيل تجارب</span><b class="state" data-ar="بانتظار المحرك" data-en="Core required">بانتظار المحرك</b></div></div></div></section>
 <section class="section" id="settings"><div class="panel"><div class="panel-head"><h3 data-ar="إعدادات المنصة" data-en="Platform settings">إعدادات المنصة</h3></div>
 <div class="panel"><div class="panel-head"><h3 data-ar="اتصال NEXUS CORE" data-en="NEXUS CORE connection">اتصال NEXUS CORE</h3><span class="tag">API V1</span></div>
@@ -48,8 +57,8 @@
 <label class="muted" for="core-url">Core URL</label><input id="core-url" value="http://127.0.0.1:8787" autocomplete="url" style="display:block;width:100%;margin:5px 0 12px;padding:12px;border-radius:9px;border:1px solid #343a44;background:#0b0d11;color:#eee">
 <label class="muted" for="core-token">Access token</label><input id="core-token" type="password" placeholder="Paste NEXUS_CORE_TOKEN" autocomplete="off" style="display:block;width:100%;margin:5px 0 12px;padding:12px;border-radius:9px;border:1px solid #343a44;background:#0b0d11;color:#eee">
 <div class="actions"><button class="btn primary" id="connect-core" data-ar="فحص الاتصال" data-en="Connect & check">فحص الاتصال</button><button class="btn" id="clear-core" data-ar="مسح الرمز" data-en="Clear token">مسح الرمز</button></div>
-<div class="notice" id="core-result" role="status" style="margin-top:14px">لم يتم إجراء اتصال بعد.</div></div><div class="rowline"><span data-ar="اللغة" data-en="Language">اللغة</span><b id="langname">العربية</b></div><div class="rowline"><span data-ar="نسخة الواجهة" data-en="UI version">نسخة الواجهة</span><b>0.3.0</b></div><div class="rowline"><span data-ar="حالة محرك الجهاز" data-en="Device core">حالة محرك الجهاز</span><b class="state">Not connected</b></div><p class="muted" data-ar="الاتصال الحالي يفحص خدمة NEXUS CORE وواجهات API فقط. لا يعني ذلك اكتشاف PS4 أو قراءة بياناته." data-en="Connection checks the NEXUS CORE service and API only. It does not mean the PS4 has been discovered or its data is being read.">الاتصال الحالي يفحص خدمة NEXUS CORE وواجهات API فقط. لا يعني ذلك اكتشاف PS4 أو قراءة بياناته.</p></div></section>
-</main></div><footer class="foot">SALAYTA NEXUS · BUILT FOR CONTROL, CLARITY & RESPONSIBLE TESTING · v0.3.0</footer></div><div class="toast" id="toast"></div>
+<div class="notice" id="core-result" role="status" style="margin-top:14px">لم يتم إجراء اتصال بعد.</div></div><div class="rowline"><span data-ar="اللغة" data-en="Language">اللغة</span><b id="langname">العربية</b></div><div class="rowline"><span data-ar="نسخة الواجهة" data-en="UI version">نسخة الواجهة</span><b>0.4.0</b></div><div class="rowline"><span data-ar="حالة محرك الجهاز" data-en="Device core">حالة محرك الجهاز</span><b class="state">Not connected</b></div><p class="muted" data-ar="الاتصال الحالي يفحص خدمة NEXUS CORE وواجهات API فقط. لا يعني ذلك اكتشاف PS4 أو قراءة بياناته." data-en="Connection checks the NEXUS CORE service and API only. It does not mean the PS4 has been discovered or its data is being read.">الاتصال الحالي يفحص خدمة NEXUS CORE وواجهات API فقط. لا يعني ذلك اكتشاف PS4 أو قراءة بياناته.</p></div></section>
+</main></div><footer class="foot">SALAYTA NEXUS · BUILT FOR CONTROL, CLARITY & RESPONSIBLE TESTING · v0.4.0</footer></div><div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 $$('.nav').forEach(b=>b.addEventListener('click',()=>{$$('.nav').forEach(x=>x.classList.remove('active'));$$('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.tab).classList.add('active')}));
@@ -93,6 +102,54 @@ async function connectCore(){
 }
 $('#connect-core')?.addEventListener('click',connectCore);
 $('#clear-core')?.addEventListener('click',()=>{$('#core-token').value='';$('#core-result').textContent='تم مسح الرمز من الحقل.'});
+
+async function scanPs4(){
+ const base=$('#core-url').value.trim().replace(/\\/$/,'');
+ const token=$('#core-token').value.trim();
+ const host=$('#ps4-host').value.trim();
+ const port=Number($('#ps4-port').value||2121);
+ const user=$('#ps4-user').value.trim()||'anonymous';
+ const password=$('#ps4-password').value;
+ const status=$('#ftp-result'), output=$('#ftp-output'), button=$('#scan-ps4');
+ if(!/^https?:\\/\\//i.test(base)){status.textContent='أدخل عنوان NEXUS CORE الصحيح في الإعدادات أولاً.';return}
+ if(!token){status.textContent='أدخل رمز NEXUS CORE في الإعدادات أولاً.';return}
+ if(!host){status.textContent='أدخل عنوان IP المحلي للبلايستيشن.';return}
+ if(!Number.isInteger(port)||port<1||port>65535){status.textContent='رقم منفذ FTP غير صالح.';return}
+ button.disabled=true; button.textContent=english?'Scanning...':'جارٍ الفحص...';
+ status.textContent='جارٍ الاتصال بخدمة FTP وفحص المجلدات المسموح بها...';
+ output.textContent='Connecting to PS4 FTP...';
+ try{
+  const response=await fetch(base+'/api/v1/ps4/scan',{
+   method:'POST',
+   headers:{'Accept':'application/json','Content-Type':'application/json','Authorization':'Bearer '+token},
+   body:JSON.stringify({host,port,user,password})
+  });
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.message||data.error||('HTTP '+response.status));
+  status.textContent='نجح اتصال FTP. هذه قائمة قراءة فقط؛ لم يتم تعديل أو تنزيل أي ملف.';
+  const lines=['PS4 FTP SCAN — READ ONLY','Host: '+data.host+':'+data.port,''];
+  for(const folder of (data.paths||[])){
+   lines.push(folder.path+' ['+(folder.readable?'READABLE':'UNAVAILABLE')+']');
+   if(folder.note) lines.push('  '+folder.note);
+   for(const entry of (folder.entries||[])){
+    const size=entry.size===null?'':(' · '+entry.size+' bytes');
+    lines.push('  '+(entry.type==='directory'?'[DIR] ':'[FILE] ')+entry.name+size);
+   }
+   if(!folder.entries?.length) lines.push('  (empty)');
+   lines.push('');
+  }
+  lines.push(data.warning||'');
+  output.textContent=lines.join('\\n');
+  const log=$('#log'); if(log) log.textContent+='\\n[PS4 FTP] Read-only directory scan completed for '+data.host+'.';
+ }catch(error){
+  status.textContent='فشل الفحص: '+error.message;
+  output.textContent='No inventory returned. Verify the PS4 IP, FTP service, port, local network and NEXUS CORE CORS settings.';
+ }finally{
+  button.disabled=false; button.textContent=english?'Scan console folders':'فحص مجلدات الجهاز';
+ }
+}
+$('#scan-ps4')?.addEventListener('click',scanPs4);
+$('#clear-ftp')?.addEventListener('click',()=>{$('#ps4-host').value='';$('#ps4-password').value='';$('#ftp-result').textContent='تم مسح بيانات الاتصال من الحقول.';$('#ftp-output').textContent='بانتظار نتيجة الفحص...';});
 
 </script>
 </body></html>
