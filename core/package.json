@@ -1,0 +1,9 @@
+{
+  "name": "salayta-nexus-core",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Authenticated local API scaffold for SALAYTA NEXUS",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.mjs" }
+}
