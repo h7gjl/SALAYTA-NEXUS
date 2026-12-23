@@ -1,6 +1,6 @@
 # NEXUS native PS4 core — implementation decision
 
-Status: engineering plan only. No native PRX/ELF/PKG has been built or tested yet.
+Status: milestone 0 bootstrap PRX built and successfully loaded on the user's PS4 Pro (firmware 12.52 / GoldHEN 2.4b18.14). A read-only LAN API candidate is now being developed; it is not yet console-tested.
 
 ## Decision
 
