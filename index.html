@@ -104,14 +104,14 @@ $('#connect-core')?.addEventListener('click',connectCore);
 $('#clear-core')?.addEventListener('click',()=>{$('#core-token').value='';$('#core-result').textContent='تم مسح الرمز من الحقل.'});
 
 async function scanPs4(){
- const base=$('#core-url').value.trim().replace(/\\/$/,'');
+ const base=$('#core-url').value.trim().replace(/\/$/,'');
  const token=$('#core-token').value.trim();
  const host=$('#ps4-host').value.trim();
  const port=Number($('#ps4-port').value||2121);
  const user=$('#ps4-user').value.trim()||'anonymous';
  const password=$('#ps4-password').value;
  const status=$('#ftp-result'), output=$('#ftp-output'), button=$('#scan-ps4');
- if(!/^https?:\\/\\//i.test(base)){status.textContent='أدخل عنوان NEXUS CORE الصحيح في الإعدادات أولاً.';return}
+ if(!/^https?:\/\//i.test(base)){status.textContent='أدخل عنوان NEXUS CORE الصحيح في الإعدادات أولاً.';return}
  if(!token){status.textContent='أدخل رمز NEXUS CORE في الإعدادات أولاً.';return}
  if(!host){status.textContent='أدخل عنوان IP المحلي للبلايستيشن.';return}
  if(!Number.isInteger(port)||port<1||port>65535){status.textContent='رقم منفذ FTP غير صالح.';return}
@@ -139,8 +139,9 @@ async function scanPs4(){
    lines.push('');
   }
   lines.push(data.warning||'');
-  output.textContent=lines.join('\\n');
-  const log=$('#log'); if(log) log.textContent+='\\n[PS4 FTP] Read-only directory scan completed for '+data.host+'.';
+  output.textContent=lines.join('\n');
+  const log=$('#log'); if(log) log.textContent+='\n[PS4 FTP] Read-only directory scan completed for '+data.host+'.';
+  const live=$('#diag-live'); if(live) live.textContent='تم الوصول إلى خدمة FTP على '+data.host+'؛ هذه نتيجة فحص المجلدات فقط وليست قراءة حرارة أو حالة تشغيل اللعبة.';
  }catch(error){
   status.textContent='فشل الفحص: '+error.message;
   output.textContent='No inventory returned. Verify the PS4 IP, FTP service, port, local network and NEXUS CORE CORS settings.';
