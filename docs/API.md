@@ -1,4 +1,4 @@
-# NEXUS CORE API v1 (scaffold)
+# NEXUS CORE API v1 (scaffold) — UI integration v0.3.0
 
 This is an authenticated API skeleton, not a PS4 integration. It uses Node.js 18+ and built-in modules only.
 
@@ -30,3 +30,14 @@ The PS4 adapter is deliberately unimplemented. This service does not discover a 
 - Exact-origin CORS allowlist for LAN use.
 - GET-only API; no arbitrary command or write endpoint.
 - No credentials are persisted by the web UI.
+
+
+## Web UI integration (v0.3.0)
+
+The dashboard's **Connect & check** action now requests:
+1. `GET /health` for service liveness.
+2. `GET /api/v1/status` for authenticated bridge/device-adapter status.
+3. `GET /api/v1/capabilities` for the implemented/unavailable feature list.
+4. `GET /api/v1/game` for the configured GTA V target profile.
+
+A successful API connection is not proof of PS4 connectivity. The UI explicitly reports that the adapter is not implemented and that the GTA V title/version values are project configuration, not live detection.
