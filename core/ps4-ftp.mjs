@@ -8,7 +8,7 @@ const ALLOWED_PATHS = [
 
 export function isPrivateIPv4(host) {
   const parts = String(host).split(".");
-  if (parts.length !== 4 || parts.some(p => !/^\\d{1,3}$/.test(p))) return false;
+  if (parts.length !== 4 || parts.some(p => !/^\d{1,3}$/.test(p))) return false;
   const n = parts.map(Number);
   if (n.some(x => x < 0 || x > 255)) return false;
   return n[0] === 10 ||
