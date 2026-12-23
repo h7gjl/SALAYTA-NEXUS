@@ -4,8 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Authenticated local API with read-only PS4 FTP inventory bridge",
-  "engines": { "node": ">=18" },
-  "scripts": { "start": "node server.mjs" },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
   "dependencies": {
     "basic-ftp": "^5.0.5"
   }
