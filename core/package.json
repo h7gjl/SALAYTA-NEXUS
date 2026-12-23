@@ -1,9 +1,12 @@
 {
   "name": "salayta-nexus-core",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "description": "Authenticated local API scaffold for SALAYTA NEXUS",
+  "description": "Authenticated local API with read-only PS4 FTP inventory bridge",
   "engines": { "node": ">=18" },
-  "scripts": { "start": "node server.mjs" }
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": {
+    "basic-ftp": "^5.0.5"
+  }
 }
