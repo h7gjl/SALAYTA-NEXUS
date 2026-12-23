@@ -10,6 +10,10 @@ SALAYTA NEXUS is being developed for a PS4 environment with a mobile-friendly co
 - **PS4 integration status:** a read-only FTP adapter is implemented in code but has not yet been run against a real console. It can list `/data/GoldHEN/plugins`, `/data/GoldHEN/cheats`, and `/data/XeMoNet` when FTP is enabled and reachable on the same LAN. It does not read temperatures, process state, or protected telemetry.
 - **Target environment supplied for development:** PS4 Pro, system software 12.52, GoldHEN 2.4b18.14, GTA V CUSA00419 v01.57. These are target values, not live-verified device data.
 
+## Native bootstrap status
+
+A minimal GoldHEN plugin source and GitHub Actions build workflow now exist under `native/ps4-plugin/` and `.github/workflows/build-ps4-prx.yml`. The plugin only logs load/unload and shows a static notification. It does not access game memory, install hooks, open network ports, or modify files. A successful build will prove compilation only; target-console compatibility still requires an on-device test.
+
 ## Modules planned
 
 1. **NEXUS WEB** — mobile-friendly interface for iPhone and supported PS4 browsers.
@@ -35,7 +39,8 @@ The project is intended for diagnostics and authorized local/private testing. It
 - [x] Private IPv4 validation and no-write/no-download FTP policy
 - [x] Arabic/English interface toggle
 - [x] Define the native PS4 core architecture and build-feasibility gates (planning only; no native binary built)
-- [ ] Build and test a minimal GoldHEN PRX on the exact PS4 12.52 / GoldHEN 2.4b18.14 target
+- [x] Add a harmless native GoldHEN bootstrap source and automated PRX build workflow (build result pending)
+- [ ] Load and test the generated minimal GoldHEN PRX on the exact PS4 12.52 / GoldHEN 2.4b18.14 target
 - [ ] Define and document the local-core protocol after the native plugin gate passes
 - [ ] Run and verify read-only FTP discovery against the target PS4
 - [ ] Add verified diagnostics and log collection
