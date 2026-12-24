@@ -34,3 +34,17 @@ The upstream GoldHEN Plugin Loader source was inspected at
 - A successful load is counted only when `plugin_load` returns zero. The loader logs distinct errors for a missing file, module-load failure, or missing exported callbacks.
 
 This confirms the correct next diagnostic is to observe the loader result during an app/game launch, not to add speculative PRX code or alter other plugin entries. The target console's actual loader log is still required to identify a runtime failure.
+
+
+## v1.02 local status snapshot
+
+The isolated v1.02 candidate adds one synchronous status-file write during plugin load and unload.
+
+- File: `/data/GoldHEN/plugins/salayta_nexus.status`
+- Format: UTF-8 plain text, one `key=value` entry per line.
+- Fields: product, version, state, network, and mode.
+- Expected load state: `LOADED`; expected unload state: `UNLOADED`.
+- Network remains disabled. No sockets, network pools, threads, hooks, game-memory access, or remote commands are introduced.
+- A file-write failure is logged but does not make `plugin_load` fail; the notification remains independent of status-file success.
+
+This is a status snapshot, not a live heartbeat. If the console loses power or the process crashes before `plugin_unload`, the file may retain the last `LOADED` value. The candidate must pass CI and then a controlled device test before replacing the stable v1.01 PRX.
