@@ -1,4 +1,4 @@
-name: Build SALAYTA NEXUS Read-only LAN Core PRX
+name: Build SALAYTA NEXUS Safe Bootstrap PRX
 
 on:
   push:
