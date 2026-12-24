@@ -42,7 +42,7 @@ jobs:
           mkdir -p upstream-plugins/plugin_src/salayta_nexus
           cp -a upstream-plugins/plugin_src/plugin_template/. upstream-plugins/plugin_src/salayta_nexus/
           cp native/ps4-plugin/main.c upstream-plugins/plugin_src/salayta_nexus/source/main.c
-          sed -i 's|^LIBS := .*|LIBS := -lSceLibcInternal -lGoldHEN_Hook -lkernel -lSceSysmodule -lSceNet|' upstream-plugins/plugin_src/salayta_nexus/Makefile
+          sed -i 's|^LIBS := .*|LIBS := -lSceLibcInternal -lGoldHEN_Hook -lkernel -lSceSysmodule|' upstream-plugins/plugin_src/salayta_nexus/Makefile
 
       - name: Build GoldHEN SDK
         run: make -C "$GOLDHEN_SDK" PRINTF=1 DEBUGFLAGS=1
