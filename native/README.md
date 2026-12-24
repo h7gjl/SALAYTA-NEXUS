@@ -1,45 +1,22 @@
 # SALAYTA NEXUS PS4 native core
 
-The native GoldHEN plugin now has two stages:
+## Current safe baseline
 
-## Verified on the target console
+The current PRX is intentionally restored to the device-tested lifecycle-only implementation.
 
-- Milestone 0 bootstrap PRX compiled successfully.
-- The user loaded it on a PS4 Pro running firmware 12.52 / GoldHEN 2.4b18.14.
-- The user confirmed the startup notification appeared and the console remained stable.
-- This verifies plugin loading/lifecycle initialization on that setup; it does not yet verify network functions.
+- No SceNet initialization or networking imports.
+- No sockets, network pools, or worker threads.
+- No filesystem reads/writes.
+- No game memory access, hooks, shell, or remote commands.
+- Startup notification and clean plugin load/unload only.
 
-## Read-only LAN API — build candidate
+The previous network candidate was withdrawn after the user observed the PS4 powering off during GoldHEN activation with that candidate installed. Source review identified SceNet initialization/pool creation and the network worker thread as the primary suspected area, but no console crash log was available to isolate the exact failing call.
 
-The next PRX candidate adds an opt-in, authenticated, read-only HTTP listener:
+A successful CI build is not a device stability test. The network feature remains disabled until it is redesigned in isolated stages and validated on the target PS4 Pro (12.52 / GoldHEN 2.4b18.14).
 
-- TCP port: `17841`
-- `GET /health`
-- `GET /api/v1/status`
-- Only RFC1918 private-LAN client addresses are accepted.
-- All non-OPTIONS requests require a Bearer token.
-- Only GET and OPTIONS are accepted. No file operations, game-memory access, shell, or remote commands.
-- The listener does not start unless a valid pairing token exists at:
-  `/data/GoldHEN/plugins/salayta_nexus.token`
-- The token must be 32–64 hexadecimal characters. Keep it private and do not expose port 17841 to the public internet.
+## Validation gate
 
-Example token file content (replace this with a unique random value; do not copy this example literally):
-
-```text
-0123456789abcdef0123456789abcdef
-```
-
-The endpoint currently reports plugin/service status only. It does not claim to report live GTA V process state, temperature, memory, or other telemetry.
-
-## Build and test
-
-Workflow: `.github/workflows/build-ps4-prx.yml`.
-
-A successful CI build proves compilation only. The read-only LAN candidate still requires:
-1. successful CI build,
-2. controlled installation and load on the target console,
-3. confirmation that the network listener starts only when the token file is present,
-4. authenticated tests from a device on the same private LAN,
-5. unload/restart stability check.
-
-Do not replace the currently working bootstrap PRX until the new candidate passes CI review. The current candidate is not yet approved for installation.
+1. Build the safe baseline.
+2. Verify the PRX has no SceNet dependency/imports.
+3. Only after static verification, consider a controlled device test.
+4. Reintroduce networking only after a separate minimal SceNet test can be independently loaded and unloaded safely.
