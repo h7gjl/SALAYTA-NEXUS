@@ -39,8 +39,9 @@ The project is intended for diagnostics and authorized local/private testing. It
 - [x] Private IPv4 validation and no-write/no-download FTP policy
 - [x] Arabic/English interface toggle
 - [x] Define the native PS4 core architecture and build-feasibility gates (planning only; no native binary built)
-- [x] Add a harmless native GoldHEN bootstrap source and automated PRX build workflow (build result pending)
-- [ ] Load and test the generated minimal GoldHEN PRX on the exact PS4 12.52 / GoldHEN 2.4b18.14 target
+- [x] Add a harmless native GoldHEN bootstrap source and automated PRX build workflow
+- [x] CI build completed successfully for the safe bootstrap PRX (compilation/package verification only)
+- [ ] Verify the generated PRX loads and displays its own notification on the exact PS4 12.52 / GoldHEN 2.4b18.14 target; CI success does not prove runtime loading
 - [ ] Define and document the local-core protocol after the native plugin gate passes
 - [ ] Run and verify read-only FTP discovery against the target PS4
 - [ ] Add verified diagnostics and log collection
