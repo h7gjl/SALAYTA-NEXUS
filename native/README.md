@@ -20,3 +20,17 @@ A successful CI build is not a device stability test. The network feature remain
 2. Verify the PRX has no SceNet dependency/imports.
 3. Only after static verification, consider a controlled device test.
 4. Reintroduce networking only after a separate minimal SceNet test can be independently loaded and unloaded safely.
+
+
+## GoldHEN loader behavior (source-audited)
+
+The upstream GoldHEN Plugin Loader source was inspected at
+`GoldHEN/GoldHEN_Plugins_Repository/plugin_src/plugin_loader/source/main.c`.
+
+- The loader reads `/data/GoldHEN/plugins.ini` when a process is initialized through its `_init_env` hook; adding a plugin to `[default]` does not mean its startup notification must appear at the instant GoldHEN itself is activated.
+- `[default]` entries are processed for every launched title/process; a matching Title ID section is processed for that title.
+- The loader calls `sceKernelLoadStartModule`, resolves both `plugin_load` and `plugin_unload` with `sceKernelDlsym`, then calls `plugin_load`.
+- `[settings] show_load_notification=true` controls the loader's separate aggregate “Loaded N plugin(s)” notification. It is not required for a plugin's own `NotifyStatic` call.
+- A successful load is counted only when `plugin_load` returns zero. The loader logs distinct errors for a missing file, module-load failure, or missing exported callbacks.
+
+This confirms the correct next diagnostic is to observe the loader result during an app/game launch, not to add speculative PRX code or alter other plugin entries. The target console's actual loader log is still required to identify a runtime failure.
