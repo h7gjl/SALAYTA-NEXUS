@@ -19,7 +19,7 @@ attr_public uint32_t g_pluginVersion = 0x00000101; /* 1.01 */
 int32_t attr_public plugin_load(int32_t argc, const char* argv[]) {
     (void)argc;
     (void)argv;
-    final_printf("[SALAYTA NEXUS] Safe bootstrap started. Network service disabled.\\n");
+    final_printf("[SALAYTA NEXUS] Safe bootstrap started. Network service disabled.\n");
     NotifyStatic(TEX_ICON_SYSTEM, "SALAYTA NEXUS safe bootstrap loaded");
     return 0;
 }
@@ -27,7 +27,7 @@ int32_t attr_public plugin_load(int32_t argc, const char* argv[]) {
 int32_t attr_public plugin_unload(int32_t argc, const char* argv[]) {
     (void)argc;
     (void)argv;
-    final_printf("[SALAYTA NEXUS] Safe bootstrap unloaded.\\n");
+    final_printf("[SALAYTA NEXUS] Safe bootstrap unloaded.\n");
     return 0;
 }
 
