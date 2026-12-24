@@ -4,30 +4,61 @@
 #include "plugin_common.h"
 
 /*
- * SALAYTA NEXUS safe recovery baseline.
- * Deliberately contains no network calls, worker threads, sockets,
- * filesystem access, hooks, memory access, or game modification.
- * Restore the already device-tested lifecycle-only behavior while the
- * network implementation is redesigned and tested separately.
+ * SALAYTA NEXUS status-file milestone.
+ * No networking, sockets, worker threads, hooks, game-memory access,
+ * shell execution, or game modification.
+ * Writes a small local status snapshot only.
  */
 
+#define NEXUS_STATUS_PATH "/data/GoldHEN/plugins/salayta_nexus.status"
+#define NEXUS_VERSION "1.02"
+
 attr_public const char *g_pluginName = "salayta_nexus";
-attr_public const char *g_pluginDesc = "SALAYTA NEXUS Safe Bootstrap";
+attr_public const char *g_pluginDesc = "SALAYTA NEXUS Status Bootstrap";
 attr_public const char *g_pluginAuth = "SALAYTA";
-attr_public uint32_t g_pluginVersion = 0x00000101; /* 1.01 */
+attr_public uint32_t g_pluginVersion = 0x00000102; /* 1.02 */
+
+static void write_status(const char *state) {
+    FILE *status = fopen(NEXUS_STATUS_PATH, "w");
+    if (status == NULL) {
+        final_printf("[SALAYTA NEXUS] Could not write status file: %s\n", NEXUS_STATUS_PATH);
+        return;
+    }
+
+    (void)fprintf(status,
+        "product=SALAYTA NEXUS\n"
+        "version=%s\n"
+        "state=%s\n"
+        "network=disabled\n"
+        "mode=local-status-only\n",
+        NEXUS_VERSION,
+        state
+    );
+
+    if (fclose(status) != 0) {
+        final_printf("[SALAYTA NEXUS] Status file close reported an error.\n");
+        return;
+    }
+
+    final_printf("[SALAYTA NEXUS] Status updated: %s\n", state);
+}
 
 int32_t attr_public plugin_load(int32_t argc, const char* argv[]) {
     (void)argc;
     (void)argv;
-    final_printf("[SALAYTA NEXUS] Safe bootstrap started. Network service disabled.\n");
-    NotifyStatic(TEX_ICON_SYSTEM, "SALAYTA NEXUS safe bootstrap loaded");
+
+    write_status("LOADED");
+    final_printf("[SALAYTA NEXUS] Status bootstrap started. Network service disabled.\n");
+    NotifyStatic(TEX_ICON_SYSTEM, "SALAYTA NEXUS v1.02 loaded");
     return 0;
 }
 
 int32_t attr_public plugin_unload(int32_t argc, const char* argv[]) {
     (void)argc;
     (void)argv;
-    final_printf("[SALAYTA NEXUS] Safe bootstrap unloaded.\n");
+
+    write_status("UNLOADED");
+    final_printf("[SALAYTA NEXUS] Status bootstrap unloaded.\n");
     return 0;
 }
 
